@@ -1,0 +1,40 @@
+{
+  "name": "logseq-mind",
+  "version": "0.1.0",
+  "description": "Ask your MIND knowledge graph from any block, save blocks and pages to MIND, and pull in today's MIND to-dos.",
+  "main": "dist/index.html",
+  "author": "Anthony Conti / Astra AI",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/theastraway/logseq-mind.git"
+  },
+  "keywords": [
+    "logseq",
+    "logseq-plugin",
+    "mind",
+    "knowledge-graph",
+    "ai",
+    "memory"
+  ],
+  "logseq": {
+    "id": "logseq-mind",
+    "title": "MIND",
+    "icon": "./icon.png",
+    "main": "dist/index.html"
+  },
+  "scripts": {
+    "build": "tsc --noEmit && node build.mjs",
+    "test": "esbuild test/format.test.ts --bundle --platform=node --format=esm --outfile=.cache/format.test.mjs --log-level=warning && node --test .cache/format.test.mjs",
+    "test:live": "esbuild test/live.ts --bundle --platform=node --format=esm --outfile=.cache/live.mjs --log-level=warning && node .cache/live.mjs",
+    "package": "npm run build && node package.mjs"
+  },
+  "dependencies": {
+    "@logseq/libs": "0.0.17"
+  },
+  "devDependencies": {
+    "@types/node": "^22.15.17",
+    "esbuild": "0.25.5",
+    "typescript": "^5.8.3"
+  }
+}
